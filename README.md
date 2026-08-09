@@ -1,35 +1,55 @@
-# Multi PDF Rag Chatbot built on Web Scraping
+# Conversational RAG Chatbot for Web-Scraped Multi-PDF Knowledge Base
 
-## Problem Statement
-The growth of e-commerce platforms has led to a vast array of products and services, making it difficult for customers to find relevant information quickly. Traditional search mechanisms often fall short in delivering personalized and specific responses to customer queries. This causes frustration and longer response times, leading to potential loss in sales or customer dissatisfaction.
- Context:
-Leveraging the power of machine learning, natural language & Gen AI, this tool automates the traditionally manual insurance claim processing procedure. 
--	Implementation of AI and Generative AI will enhance data analysis and   predictive capabilities.
--	AI will provide deeper insights, improve accuracy, and streamline reporting processes.
--	Predictive features will enable proactive decision-making based on anticipated impact fluctuations.
+**Author**: [Ankit Kumar (Ankitiitk369)](https://github.com/Ankitiitk369)
 
-## Objective:
-The goal of the ecommerce chatbot is to enhance the customer experience on the e-commerce platform by delivering fast, accurate, and personalized responses to their queries. The chatbot should:
--	Provide real-time product information and recommendations.
--	Retrieve relevant data from a knowledge base in response to customer questions.
--	Improve customer satisfaction through engaging conversations.
--	Assist in decision-making by answering product-related queries effectively.
+A conversational GenAI chatbot that combines web-scraped PDF knowledge bases, semantic vector search using **FAISS** and **FastEmbed** (`BAAI/bge-small-en-v1.5`), **LangChain**, and **Groq** (`llama-3.1-8b-instant`) to provide context-aware answers using Retrieval-Augmented Generation (RAG).
 
-## How it Works
-The ecommerce chatbot utilizes a combination of retrieval mechanisms and generative models to deliver accurate and context-aware responses to customer queries.
+---
 
-## Key Components:
-1.	Retrieval Mechanism:
-o	The system maintains a pre-processed e-commerce knowledge base (product descriptions, FAQs, reviews, etc.).
-o	When the user inputs a query, the retrieval component finds relevant documents or pieces of information related to the query from the knowledge base.
-2.	Generative Model:
-o	After retrieving the relevant data, the generative model (such as a GPT-based model) is tasked with crafting a human-like response using the context provided by the retrieved documents.
-3.	Chatbot Pipeline:
-o	Step 1: User submits a query (e.g., "What are the top features of Product X?").
-o	Step 2: The retrieval component searches for relevant documents or product details related to Product X from the knowledge base.
-o	Step 3: The retrieved information is passed to the generative model, which formulates a coherent, context-aware response.
-o	Step 4: The response is delivered to the user in a conversational manner.
+## 🚀 Key Features
 
-## Architecture:
+* **Open-Source Local Embeddings**: Built-in CPU vector embeddings via `FastEmbedEmbeddings` (`BAAI/bge-small-en-v1.5`) – 100% free with zero API key dependencies.
+* **Fast LLM Generation**: High-speed inference via `ChatGroq` (`llama-3.1-8b-instant`).
+* **Conversational Memory**: History-aware question reformulation using `RunnableWithMessageHistory`.
+* **Flask Web Interface**: Clean web UI to chat with multi-PDF documents interactively.
 
-![image](https://github.com/user-attachments/assets/86f014a1-548f-4ad6-8de5-8e75511e9969)
+---
+
+## 🛠️ Quick Setup & Installation
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Ankitiitk369/Conversational-RAG-Chatbot-for-Web-Scraped-Multi-Pdf-Knowledge-Base.git
+   cd Conversational-RAG-Chatbot-for-Web-Scraped-Multi-Pdf-Knowledge-Base
+   ```
+
+2. **Create & activate a virtual environment**:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   ```
+
+3. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Configure Environment Variables**:
+   Copy `.env.example` to `.env` and add your free Groq API key (get one instantly at [console.groq.com/keys](https://console.groq.com/keys)):
+   ```env
+   GROQ_API_KEY=gsk_your_groq_api_key_here
+   ```
+
+5. **Run the Application**:
+   ```bash
+   python app.py
+   ```
+   Open `http://127.0.0.1:5000` in your web browser!
+
+---
+
+## 📖 Architecture & Workflow
+
+1. **Web Scraping Stage** (`scraping/extract.ipynb`): Scrapes documentation from targeted corporate pages into documents & PDFs stored in `static/`.
+2. **Chunking & Vectorization**: Documents are split into 1000-character chunks and embedded into a local FAISS vector index (`faiss_fastembed/`).
+3. **Retrieval-Augmented Generation**: User queries are reformulated with past chat context, top matching snippets are retrieved, and passed to Groq Llama 3 for concise answer generation.
