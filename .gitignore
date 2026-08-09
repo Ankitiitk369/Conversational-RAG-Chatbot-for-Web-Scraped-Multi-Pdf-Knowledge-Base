@@ -1,0 +1,21 @@
+# Secrets & local config
+.env
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python cache & build files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local vector indices & data
+faiss_fastembed/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
